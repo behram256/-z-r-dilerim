@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Senin İçin</title>
+
+<style>
+
+body{
+margin:0;
+background:#b9e8ff;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+/* kalpler */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:18px;
+opacity:.6;
+animation:heartFly linear infinite;
+}
+
+@keyframes heartFly{
+0%{transform:translateY(0)}
+100%{transform:translateY(-110vh)}
+}
+
+/* yumurta alanı */
+
+#eggArea{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+cursor:pointer;
+}
+
+/* gerçek yumurta */
+
+#egg{
+width:220px;
+transition:.4s;
+}
+
+/* jelatin */
+
+#foil{
+position:absolute;
+top:0;
+left:0;
+width:220px;
+opacity:.9;
+transition:1s;
+}
+
+.unwrap{
+transform:translateY(-200px) rotate(-20deg);
+opacity:0;
+}
+
+/* çatlama efekti */
+
+.crack{
+animation:shake .6s;
+}
+
+@keyframes shake{
+0%{transform:rotate(0)}
+25%{transform:rotate(-8deg)}
+50%{transform:rotate(8deg)}
+75%{transform:rotate(-8deg)}
+100%{transform:rotate(0)}
+}
+
+/* penguen */
+
+#penguin{
+display:none;
+position:absolute;
+bottom:120px;
+left:-150px;
+width:120px;
+}
+
+.walk{
+animation:walk 4s forwards;
+}
+
+@keyframes walk{
+0%{left:-150px}
+100%{left:calc(50% - 60px)}
+}
+
+/* not */
+
+#note{
+display:none;
+background:white;
+width:330px;
+margin:15px auto;
+padding:20px;
+border-radius:12px;
+box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+.ribbon{
+font-size:26px;
+color:red;
+margin-bottom:10px;
+}
+
+/* yazı animasyonu */
+
+#text{
+min-height:160px;
+}
+
+/* buton */
+
+button{
+padding:10px 22px;
+border:none;
+border-radius:8px;
+font-size:16px;
+margin:5px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#666;
+color:white;
+transition:.3s;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>Sana küçük bir sürpriz hazırladım</h2>
+
+<div id="eggArea" onclick="startEgg()">
+
+<img id="egg"
+src="https://upload.wikimedia.org/wikipedia/commons/6/61/Kinder_Surprise_Egg.jpg">
+
+<img id="foil"
+src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Aluminium_foil_texture.jpg">
+
+</div>
+
+<img id="penguin"
+src="https://upload.wikimedia.org/wikipedia/commons/e/e8/Emperor_penguin.png">
+
+<div id="note">
+
+<div class="ribbon">🎀</div>
+
+<div id="text"></div>
+
+<div>
+<button id="yes" onclick="alert('Teşekkür ederim ❤️')">Evet</button>
+<button id="no" onmouseover="runAway()" onclick="runAway()">Hayır</button>
+</div>
+
+</div>
+
+<script>
+
+/* uçan kalpler */
+
+setInterval(()=>{
+let h=document.createElement("div")
+h.className="heart"
+h.innerHTML="❤️"
+h.style.left=Math.random()*100+"vw"
+h.style.animationDuration=6+Math.random()*4+"s"
+document.body.appendChild(h)
+setTimeout(()=>h.remove(),10000)
+},900)
+
+/* yumurta açılış */
+
+function startEgg(){
+
+let foil=document.getElementById("foil")
+let egg=document.getElementById("egg")
+
+foil.classList.add("unwrap")
+
+setTimeout(()=>{
+egg.classList.add("crack")
+},1000)
+
+setTimeout(()=>{
+
+document.getElementById("eggArea").style.display="none"
+
+let p=document.getElementById("penguin")
+p.style.display="block"
+p.classList.add("walk")
+
+setTimeout(showNote,4000)
+
+},1600)
+
+}
+
+/* yazı yazılma animasyonu */
+
+let message=`Şuan belki hala otogardayız
+belki bitti
+belki devam ediyoruz.
+
+Yaptığım şeyin bahanesi olmadığını
+ve seni ne kadar çok kırdığımı biliyorum.
+
+Her şey için gerçekten çok özür diliyorum
+ve çok pişmanım.
+
+Seni gerçekten çok seviyorum.
+Benim için gerçekten çok değerlisin.
+
+Beni affeder misin?`
+
+function showNote(){
+
+document.getElementById("note").style.display="block"
+
+let i=0
+let speed=40
+
+function typing(){
+
+if(i<message.length){
+
+document.getElementById("text").innerHTML+=message.charAt(i)
+
+i++
+setTimeout(typing,speed)
+
+}
+
+}
+
+typing()
+
+}
+
+/* hayır kaçma */
+
+let scale=1
+
+function runAway(){
+
+let no=document.getElementById("no")
+
+scale-=0.1
+
+no.style.transform="scale("+scale+")"
+
+let x=Math.random()*200-100
+let y=Math.random()*200-100
+
+no.style.transform+=" translate("+x+"px,"+y+"px)"
+
+if(scale<0.3){
+no.style.display="none"
+}
+
+}
+
+</script>
+
+</body>
+</html>
